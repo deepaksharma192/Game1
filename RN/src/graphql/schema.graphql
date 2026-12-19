@@ -1,0 +1,67 @@
+# Plug this schema into your GraphQL server when you add phone-to-phone play.
+# The React Native app already speaks these types in src/graphql/.
+
+enum Player {
+  G
+  B
+}
+
+enum MoveType {
+  slide
+  jump
+}
+
+enum MatchStatus {
+  waiting
+  live
+  finished
+}
+
+type Move {
+  from: String!
+  to: String!
+  over: String
+  type: MoveType!
+}
+
+type LiveStatus {
+  title: String!
+  detail: String!
+  turn: Player!
+  jadeLeft: Int!
+  lapisLeft: Int!
+  lastMoveLabel: String
+  connection: String!
+  updatedAt: String!
+}
+
+type Match {
+  id: ID!
+  roomCode: String!
+  status: MatchStatus!
+  board: String!
+  turn: Player!
+  chainFrom: String
+  winner: Player
+  ply: Int!
+  jadeCaptured: Int!
+  lapisCaptured: Int!
+  lastMove: Move
+  live: LiveStatus!
+}
+
+type Query {
+  match(id: ID!): Match
+  matchByRoom(roomCode: String!): Match
+}
+
+type Mutation {
+  createMatch: Match!
+  joinMatch(roomCode: String!): Match!
+  applyMove(matchId: ID!, from: String!, to: String!): Match!
+  resign(matchId: ID!): Match!
+}
+
+type Subscription {
+  matchUpdated(matchId: ID!): Match!
+}

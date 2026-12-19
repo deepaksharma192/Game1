@@ -1,0 +1,16 @@
+export const colors = {
+  bg: "#10140f",
+  panel: "#1a2118",
+  ink: "#f4ead7",
+  muted: "#cbbfa8",
+  gold: "#d7b56d",
+  goldSoft: "#f0d9a0",
+  jade: "#2f9d68",
+  jadeDeep: "#146644",
+  lapis: "#3d6fd6",
+  lapisDeep: "#1d3f8f",
+  danger: "#d2654a",
+  line: "rgba(244, 234, 215, 0.14)",
+  board: "#e2c48d",
+  boardEdge: "#2a2118",
+};
